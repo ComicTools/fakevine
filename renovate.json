@@ -11,10 +11,16 @@
     "group:allDigest"
   ],
   "lockFileMaintenance": {
-    "enabled": true,
     "automerge": true
   },
   "packageRules": [
+    {
+      "description": "Match uv's exclude-newer window in pyproject.toml",
+      "matchDatasources": [
+        "pypi"
+      ],
+      "minimumReleaseAge": "7 days"
+    },
     {
       "matchManagers": [
         "dockerfile"
