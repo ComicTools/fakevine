@@ -2,8 +2,9 @@ name: Tests
 
 on:
   push:
-    branches:
-      - '**'
+    # Renovate branches are tested by their pull request, so skip the duplicate push run
+    branches-ignore:
+      - 'renovate/**'
   pull_request:
   workflow_dispatch:
 

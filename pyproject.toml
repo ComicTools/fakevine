@@ -15,7 +15,7 @@ dependencies = [
     "fastapi>=0.134.0",
     "loguru>=0.7.3",
     "lxml>=6.0.2",
-    "sqlalchemy[asyncio]>=2.1.0b1",
+    "sqlalchemy[asyncio]>=2.1.0",
     "typer>=0.24.1",
     "types-lxml>=2026.2.16",
     "uvicorn>=0.41.0",
@@ -31,6 +31,9 @@ build-backend = "uv_build"
 
 [tool.uv]
 default-groups = ["dev"]
+# Ignore package versions published in the last week, so a bad or
+# compromised release has time to be caught before automated lockfile updates use it.
+exclude-newer = "1 week"
 
 [dependency-groups]
 test = [
