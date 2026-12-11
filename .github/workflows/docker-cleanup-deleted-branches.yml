@@ -24,10 +24,13 @@ jobs:
       - name: Delete Docker images for branch
         run: |
             BRANCH_NAME="${{ github.event.ref }}"
+            # Same branch-to-tag conversion as docker-build-branch.yml, with dots escaped for the regex
+            TAG_NAME=$(printf '%s' "$BRANCH_NAME" | tr -c 'A-Za-z0-9_.-' '-' | sed 's/^[.-]*//' | cut -c1-120)
+            TAG_RE=$(printf '%s' "$TAG_NAME" | sed 's/\./\\\\./g')
           
             # Get all package versions and filter by tag pattern
             VERSIONS=$(gh api orgs/${{ github.repository_owner }}/packages/container/${{ github.event.repository.name }}/versions \
-                --jq ".[] | select(.metadata.container.tags[] | test(\"^(${BRANCH_NAME}|${BRANCH_NAME}-dev)$\")) | .id" || true)
+                --jq ".[] | select(.metadata.container.tags[] | test(\"^(${TAG_RE}|${TAG_RE}-dev)$\")) | .id" || true)
             
             if [ -z "$VERSIONS" ]; then
                 echo "No images found for matching branch: ${BRANCH_NAME}"
