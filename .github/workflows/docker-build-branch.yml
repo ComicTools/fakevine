@@ -57,7 +57,11 @@ jobs:
           
           IMAGE_NAME=${GITHUB_REPOSITORY,,}
 
-          TAGS="${{ env.REGISTRY }}/${IMAGE_NAME}:${BRANCH_NAME}${VARIANT_SUFFIX}"
+          # Docker tags allow only [A-Za-z0-9_.-] (max 128 chars, no leading . or -),
+          # so turn e.g. "ci/foo" into "ci-foo"
+          TAG_NAME=$(printf '%s' "$BRANCH_NAME" | tr -c 'A-Za-z0-9_.-' '-' | sed 's/^[.-]*//' | cut -c1-120)
+
+          TAGS="${{ env.REGISTRY }}/${IMAGE_NAME}:${TAG_NAME}${VARIANT_SUFFIX}"
           
           echo "tags=${TAGS}" >> $GITHUB_OUTPUT
           echo "dockerfile=${DOCKERFILE}" >> $GITHUB_OUTPUT
