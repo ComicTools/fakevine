@@ -14,8 +14,11 @@ jobs:
     strategy:
       matrix:
         os: [ubuntu-latest, windows-latest]
-        python-version: ['3.14']
-    
+        python-version: ['3.15']
+    env:
+      # Make uv use the matrix version rather than any other Python it finds on the runner
+      UV_PYTHON: ${{ matrix.python-version }}
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd #v6
