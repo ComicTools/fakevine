@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.4.0](https://github.com/ComicTools/fakevine/compare/v0.3.2...v0.4.0) (2026-12-14)
+
+
+### ⚠ BREAKING CHANGES
+
+* Python 3.14 is no longer supported.
+
+### Features
+
+* require Python 3.15 ([b13c7a9](https://github.com/ComicTools/fakevine/commit/b13c7a9aba82ab782801c47cf3c5b517eccb53c3))
+
+
+### Bug Fixes
+
+* slightly improve searching ([b0724db](https://github.com/ComicTools/fakevine/commit/b0724db6267f17c78b828356c157f533700578c1))
+* **trunks:** split filters on the first colon only ([#142](https://github.com/ComicTools/fakevine/issues/142)) ([da01ec8](https://github.com/ComicTools/fakevine/commit/da01ec87a8b6a81e6e14953d2e44d8ebfd33bd96))
+
 ## [0.3.2](https://github.com/ComicTools/fakevine/compare/v0.3.1...v0.3.2) (2026-06-02)
 
 
