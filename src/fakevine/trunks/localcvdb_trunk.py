@@ -76,7 +76,7 @@ class LocalCVDBTrunk(ComicTrunk):
                 logger.error(f"A filter ({filter_entry}) that isn't well formatted has slipped through.  Ignoring.")
                 continue
 
-            filter_name, filter_value = filter_entry.split(':')
+            filter_name, filter_value = filter_entry.split(':', 1)
 
             if filter_name not in field_list:
                 logger.error(f"A filter ({filter_name}) that isn't possible has slipped through.  Ignoring.")
