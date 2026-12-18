@@ -406,7 +406,7 @@ class StaticDBTrunk(ComicTrunk):
         response_dict['date_added'] = self._datetime_format(db_record.date_added)
         response_dict['date_last_updated'] = self._datetime_format(db_record.date_last_updated)
         response_dict['cover_date'] = None if db_record.cover_date is None else self._date_format(db_record.cover_date)
-        response_dict['store_date'] = None if db_record.cover_date is None else self._date_format(db_record.cover_date)
+        response_dict['store_date'] = None if db_record.store_date is None else self._date_format(db_record.store_date)
 
         if 'associated_images' in field_list:
             query: list = (await session.execute(
