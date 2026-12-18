@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.1](https://github.com/ComicTools/fakevine/compare/v0.4.0...v0.4.1) (2026-12-18)
+
+
+### Bug Fixes
+
+* **trunks:** return the real store date for static db issues ([ef10698](https://github.com/ComicTools/fakevine/commit/ef1069861bb4131848a51502b1cb14678b501eab))
+
 ## [0.4.0](https://github.com/ComicTools/fakevine/compare/v0.3.2...v0.4.0) (2026-12-14)
 
 
